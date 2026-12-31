@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Table de blackjack</title>
-<meta name="claude:search" content="Jeu de blackjack (21) en français, contre le croupier avec des jetons fictifs : seul, à plusieurs sur le même appareil, ou en ligne de 2 à 5 joueurs avec un code de table. On mise, tire, reste, double, partage les paires et prend l'assurance ; un bouton Conseil indique le meilleur coup. Table de casino en feutre rouge, cartes illustrées et jetons colorés.">
+<meta name="claude:search" content="Jeu de blackjack (21) en français, contre le croupier avec des jetons fictifs : seul, à plusieurs sur le même appareil, ou en ligne de 2 à 5 joueurs avec un code de table. On mise, tire, reste, double, partage les paires et prend l'assurance ; un bouton Conseil indique le meilleur coup. Bruits de cartes et musique jazz, réglables. Bruits de cartes et musique jazz, réglables. Table de casino en feutre rouge, cartes illustrées et jetons colorés.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -22,7 +22,7 @@ header p{margin:0;text-align:right;line-height:1.15;font-size:13px}
 header b{display:block;font-size:20px;color:var(--brass);font-variant-numeric:tabular-nums}
 header button{display:grid;place-items:center;flex:none;width:44px;min-height:44px;padding:0;background:#4b1a1f;color:var(--ivory)}
 </style>
-<header><button id="home" aria-label="Retour au menu" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Blackjack</h1><p id="money" hidden><span id="who">Jetons</span><b id="bank"></b></p><button id="help" aria-label="Règles et statistiques">?</button></header>
+<header><button id="home" aria-label="Retour au menu" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Blackjack</h1><p id="money" hidden><span id="who">Jetons</span><b id="bank"></b></p><button id="son" aria-label="Son et musique"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z" fill="currentColor"/><path id="waves" d="M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/><path id="cross" d="M16 9.500l5 5m0-5l-5 5"/></svg></button><button id="son" aria-label="Son et musique"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z" fill="currentColor"/><path id="waves" d="M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/><path id="cross" d="M16 9.500l5 5m0-5l-5 5"/></svg></button><button id="help" aria-label="Règles et statistiques">?</button></header>
 <div id="bar" hidden><span id="code"></span><button id="invite">Inviter</button></div>
 <style>
 main{overflow:clip;flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;gap:6px;padding:12px 12px 16px;background:radial-gradient(ellipse 90% 75% at 50% 35%,#b01a3e,var(--felt) 55%,var(--deep));border-radius:0 0 50% 50%/0 0 44px 44px;box-shadow:0 5px 0 #c08d3a,0 14px 0 #4b1a1f}
@@ -94,6 +94,10 @@ dialog{border:0;border-radius:18px;background:var(--ivory);color:var(--ink);max-
 dialog::backdrop{background:#1a0509cc}
 dialog h2{font:400 26px/1.05 "Abril Fatface",Georgia,serif;margin:0 0 10px}
 dialog ul{padding-left:20px;margin:0 0 14px}dialog li{margin:5px 0}
+.vol{display:grid;font-weight:600;margin:14px 0 6px}.vol input{accent-color:#8e1230;border:0;padding:0;background:none}
+@media(max-width:430px){header{gap:8px!important;padding-inline:12px!important}h1{font-size:20px}header b{font-size:18px}}
+.vol{display:grid;font-weight:600;margin:14px 0 6px}.vol input{accent-color:#8e1230;border:0;padding:0;background:none}
+@media(max-width:430px){header{gap:8px!important;padding-inline:12px!important}h1{font-size:20px}header b{font-size:18px}}
 dialog .dim{color:var(--ivory)}
 </style>
 <footer id="ctl"></footer>
@@ -101,6 +105,8 @@ dialog .dim{color:var(--ivory)}
 <ul><li>Approche-toi de 21 sans dépasser. Les figures valent 10, l'as vaut 1 ou 11.</li><li>À plusieurs, chacun joue contre le croupier. Personne ne joue contre les autres.</li><li>Sabot de 6 jeux, mélangé régulièrement.</li><li>Doubler : mise doublée, une seule carte de plus.</li><li>Partager : possible avec deux cartes de même valeur, jusqu'à 3 mains. Les as partagés reçoivent une seule carte.</li><li>Assurance : proposée si le croupier montre un as. Elle paie 2 pour 1 s'il a blackjack.</li><li>Conseil : entoure le meilleur coup selon la stratégie de base.</li></ul>
 <p id="stats"></p>
 <div class="row"><button class="dim" id="reset">Repartir à 1 000</button><button class="main" id="close">Fermer</button></div></dialog>
+<dialog id="sdlg"><h2>Son</h2><div class="row"><button id="sfx"></button><button id="mus"></button></div><label class="vol" for="vol">Volume de la musique<input id="vol" type="range" min="5" max="100" step="5"></label><div class="row"><button class="dim wide" id="sclose">Fermer</button></div></dialog>
+<dialog id="sdlg"><h2>Son</h2><div class="row"><button id="sfx"></button><button id="mus"></button></div><label class="vol" for="vol">Volume de la musique<input id="vol" type="range" min="5" max="100" step="5"></label><div class="row"><button class="dim wide" id="sclose">Fermer</button></div></dialog>
 <dialog id="bye"><h2>Quitter la table ?</h2><p>Si tu es l’hôte, elle se ferme pour tout le monde.</p><div class="row"><button class="dim" id="byeyes">Quitter</button><button class="main" id="byeno">Rester</button></div></dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="s0" viewBox="0 0 32 32"><path d="M16 2C20 9 29 13 29 20a6.500 6.500 0 0 1-11 4.500Q18.500 28 21 30H11q2.500-2 3-5.500A6.500 6.500 0 0 1 3 20C3 13 12 9 16 2Z"/></symbol>
@@ -257,14 +263,63 @@ function clean(v){ // Ce que l'hôte envoie n'est jamais du balisage : tout est 
     if(!['bet','ins','play','dealer','end'].includes(v.phase)||!(v.me>=0&&v.me<v.P.length))return null;
     return{r:n(v.r),phase:v.phase,turn:Number.isInteger(v.turn)?v.turn:-1,me:n(v.me),dealer:cd(v.dealer),P:v.P.slice(0,MAX+1).map(q=>{const o={name:nick(q.name),hands:q.hands.slice(0,3).map(h=>({c:cd(h.c),bet:n(h.bet),k:n(h.k),res:h.res?nick(h.res):'',done:n(h.done),sp:n(h.sp)}))};for(const k of['bank','bet','ready','ins','insDone','cur','off','gain','n','w','best'])o[k]=n(q[k]);return o})}}catch{return null}}
 
+/* ---------- Son : tout est synthétisé (Web Audio), aucun fichier. ---------- */
+function makeSound(c){
+  const out=c.createDynamicsCompressor(),fx=c.createGain(),mu=c.createGain(),wet=c.createConvolver(),wg=c.createGain();
+  out.threshold.value=-14;out.ratio.value=4;out.connect(c.destination);fx.connect(out);mu.connect(out);
+  const L=c.sampleRate*1.3|0,ir=c.createBuffer(2,L,c.sampleRate);for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3)}
+  wet.buffer=ir;wg.gain.value=.22;wet.connect(wg);wg.connect(mu);
+  const nb=c.createBuffer(1,c.sampleRate,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  const rnd=(a,b)=>a+Math.random()*(b-a),hz=m=>440*2**((m-69)/12),pick=a=>a[Math.random()*a.length|0];
+  const env=(t,v,a,d,to)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);g.connect(to);return g};
+  const tone=(t,f,v,d,to=fx,type='sine',a=.004)=>{const o=c.createOscillator();o.type=type;o.frequency.value=f;o.connect(env(t,v,a,d,to));o.start(t);o.stop(t+a+d+.05);return o};
+  const noise=(t,v,a,d,type,f0,f1,q,to=fx)=>{const s=c.createBufferSource(),f=c.createBiquadFilter();s.buffer=nb;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+a+d);s.connect(f);f.connect(env(t,v,a,d,to));s.start(t,Math.random()*.6);s.stop(t+a+d+.05)};
+  const F={
+    card(t){noise(t,1,.035,.11,'bandpass',rnd(1500,1900),rnd(4200,5200),.8);noise(t+.13,.9,.002,.045,'lowpass',1800,500,.7);tone(t+.13,rnd(135,165),.38,.05)},
+    chip(t){for(const[d,v]of[[0,1],[.045,.55],[.08,.3]]){const f=rnd(2500,2900);tone(t+d,f,.3*v,.06);tone(t+d,f*1.62,.18*v,.045);noise(t+d,.3*v,.001,.015,'highpass',3500,3000,.7)}},
+    turn(t){tone(t,880,.2,.35);tone(t+.12,1174.700,.2,.5)},
+    win(t){[72,76,79,84].forEach((m,i)=>{tone(t+i*.09,hz(m),.16,.5,fx,'triangle');tone(t+i*.09,hz(m+12),.05,.35)});F.chip(t+.4);F.chip(t+.52)},
+    bj(t){[67,72,76,79,84,88].forEach((m,i)=>{tone(t+i*.08,hz(m),.16,.7,fx,'triangle');tone(t+i*.08,hz(m+12),.05,.5)});for(let i=0;i<5;i++)F.chip(t+.5+i*.09)},
+    push(t){tone(t,hz(69),.2,.3,fx,'triangle');tone(t+.14,hz(69),.1,.35,fx,'triangle')},
+    lose(t){tone(t,hz(63),.25,.35,fx,'triangle');tone(t+.18,hz(58),.25,.6,fx,'triangle')}};
+  /* Trio de bar : basse marchante, piano électrique, balais, et une mélodie improvisée. */
+  const BT=60/88,SW=BT*2/3,BARS=[[38,[53,57,60,64]],[43,[53,57,59,64]],[36,[52,55,59,62]],[45,[49,55,58,64]],[41,[52,57,60,64]],[46,[50,56,60,65]],[40,[50,55,59,64]],[45,[49,55,58,65]]];
+  let bar=0,next=0,mel=74;
+  const keys=(t,m,v,d)=>{const f=hz(m),o=c.createOscillator(),mo=c.createOscillator(),mg=c.createGain(),g=env(t,v,.008,d,mu);g.connect(wet);
+    o.frequency.value=f;mo.frequency.value=f*2;mg.gain.setValueAtTime(f*1.1,t);mg.gain.exponentialRampToValueAtTime(f*.08,t+d*.6);mo.connect(mg);mg.connect(o.frequency);o.connect(g);for(const x of[o,mo]){x.start(t);x.stop(t+d+.06)}};
+  const bass=(t,m)=>{tone(t,hz(m),.3,BT*.95,mu,'triangle',.012);tone(t,hz(m)*2,.05,.25,mu)};
+  function playBar(t){
+    const[r,ch]=BARS[bar%8],nr=BARS[(bar+1)%8][0],h=()=>rnd(-.008,.008);
+    bass(t,r);bass(t+BT,pick([ch[1],ch[2]])-12-(ch[1]>56?12:0)+0);bass(t+2*BT,r+7);bass(t+3*BT,nr+pick([-1,1,2]));
+    ch.forEach((m,i)=>keys(t+i*.012,m,.05,BT*2.4));if(Math.random()<.55)ch.forEach(m=>keys(t+2*BT+SW+h()/4,m,.035,BT*.9));
+    for(let b=0;b<4;b++){noise(t+b*BT,.035,.004,.09,'highpass',7000,6000,.5,mu);if(b%2){noise(t+b*BT,.05,.03,.16,'bandpass',2600,1800,.5,mu);noise(t+b*BT+SW,.028,.003,.06,'highpass',7500,6500,.5,mu)}}
+    if(bar%4!==3||Math.random()<.4){const pool=[...ch,...ch.map(m=>m+12),...ch.map(m=>m+24)].filter(m=>m>=67&&m<=86).sort((a,b)=>a-b);
+      let s=pick([0,1,1,2]);while(s<8){const near=pool.filter(m=>m!==mel&&Math.abs(m-mel)<=5);mel=near.length?pick(near):pick(pool);
+        const n=pick([1,1,2,3]);keys(t+(s>>1)*BT+(s%2?SW:0)+.01+Math.max(0,h()),mel,rnd(.07,.11),Math.min(1.6,BT*(.5*n+.4)));s+=n;if(Math.random()<.18)s+=2}}
+    bar++}
+  return{fx,mu,F,play:(n,d=0)=>F[n](c.currentTime+.005+d),tick(){const n=c.currentTime;if(next<n)next=n+.08;while(next<n+.6){playBar(next);next+=4*BT}}}}
+
+const SND=Object.assign({fx:true,mu:true,vol:50},st.get('snd'));let AC=null,snd=null,mt=0;
+const beep=(n,d)=>{if(snd&&SND.fx&&AC.state==='running')try{snd.play(n,d)}catch{}};
+function levels(){if(snd){const t=AC.currentTime;snd.fx.gain.setTargetAtTime(SND.fx?.8:0,t,.02);snd.mu.gain.setTargetAtTime(SND.mu?(SND.vol/100)**1.6*1.6:0,t,.12)}
+  $('sfx').textContent='Bruitages : '+(SND.fx?'oui':'non');$('mus').textContent='Musique : '+(SND.mu?'oui':'non');$('sfx').setAttribute('aria-pressed',SND.fx);$('mus').setAttribute('aria-pressed',SND.mu);
+  $('sfx').className=SND.fx?'main':'dim';$('mus').className=SND.mu?'main':'dim';$('vol').value=SND.vol;$('vol').disabled=!SND.mu;$('waves').style.display=SND.fx||SND.mu?'':'none';$('cross').style.display=SND.fx||SND.mu?'none':''}
+/* Les navigateurs n'autorisent le son qu'après un premier toucher. */
+function wake(){if(document.hidden||!(SND.fx||SND.mu))return;
+  if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return;try{if(navigator.audioSession)navigator.audioSession.type='ambient';AC=new K();snd=makeSound(AC);levels()}catch{AC=snd=null;return}
+    mt=setInterval(()=>{if(SND.mu&&AC.state==='running'&&!document.hidden)snd.tick()},150)}
+  if(AC.state!=='running')AC.resume().catch(()=>{})}
+for(const e of['pointerup','click','keydown'])addEventListener(e,wake,true);
+document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend().catch(()=>{}):wake()});
+
 /* ---------- Affichage ---------- */
-let seen=new Set,seenR=-1,tip='',timer,draft=50,dkey='',edit=false,form='',note='',names=null;
+let seen=new Set,seenR=-1,tip='',timer,draft=50,dkey='',edit=false,form='',note='',names=null,sndK='',wasTurn=false;
 const isNet=()=>MODE==='host'||MODE==='guest',many=()=>isNet()||G.P.length>1;
 const actor=()=>isNet()?ME:G.P.findIndex((_,p)=>need(p));
 const tot=a=>{const{t,soft}=sum(a);return soft&&t<21?`${t-10} ou ${t}`:t};
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a.at(-1);
 function card(c,key,i,first){
-  const n=!seen.has(key);seen.add(key);const cl=n?' new':'',s0=n&&first?` style="animation-delay:${(i*.11).toFixed(2)}s"`:'';
+  const n=!seen.has(key);seen.add(key);if(n&&key[0]!=='m'&&G.phase!=='bet')beep('card',first?i*.11:0);const cl=n?' new':'',s0=n&&first?` style="animation-delay:${(i*.11).toFixed(2)}s"`:'';
   if(c<0)return`<div class="slot"><div class="card back${cl}"${s0} role="img" aria-label="Carte cachée"></div></div>`;
   const s=c/13|0,r=c%13,u=`<use href="#s${s}"/>`;
   return`<div class="slot"><div class="card${s===1||s===2?' r':''}${cl}"${s0} role="img" aria-label="${RN[r]} de ${SN[s]}"><i>${R[r]}<svg viewBox="0 0 32 32" fill="currentColor">${u}</svg></i>${r>9?`<svg class="court" viewBox="0 0 60 120"><use href="#h${r}"/><use href="#h${r}" transform="rotate(180 30 60)"/></svg>`:`<svg class="pip" viewBox="0 0 32 32">${u}</svg>`}</div></div>`}
@@ -294,6 +349,9 @@ function render(){
   if(first){seen.clear();seenR=G.r;edit=false;tip=''}
   const dk=`${G.r}:${a}:${ph}:${mine}`;
   if(dk!==dkey){dkey=dk;tip='';const q=G.P[a];if(q)draft=Math.max(0,Math.min(q.bet||50,ten(q.bank)))}
+  const sk=`${G.r}:${ph}`;if(sndK&&sndK!==sk&&sndK.startsWith(G.r+':')&&ph==='end'){const g=f&&f.hands.length?f.gain:!f?Math.max(...G.P.filter(q=>q.hands.length).map(q=>q.gain)):null;
+    if(g!==null)beep(g>0?((f?[f]:G.P).some(q=>q.hands.some(h=>h.k===2.5))?'bj':'win'):g<0?'lose':'push',.45)}
+  sndK=sk;const tk=isNet()&&mine&&(ph==='play'||ph==='ins');if(tk&&!wasTurn)beep('turn',first?.9:.1);wasTurn=tk;
   document.body.className=many()?'many':'';
   $('home').hidden=false;$('money').hidden=!f;
   if(f){$('who').textContent=!isNet()&&!solo?f.name:'Jetons';$('bank').textContent=fmt(f.bank-(ph==='bet'&&(mine||f.ready===1)?(mine?draft:f.bet):0))}
@@ -361,6 +419,7 @@ const U={ // boutons locaux
 const grab=()=>names=names.map((_,i)=>$('n'+i).value);
 function me(){NAME=nick($('nm').value,'');if(!NAME){note='Écris ton prénom.';CODE=cleanCode($('cd').value);return false}st.set('name',NAME);return true}
 function press(b){
+  if(b.dataset.v||['bet','same','again','all','insure','dbl','split'].includes(b.dataset.a))beep('chip');
   if(b.dataset.v){draft+=+b.dataset.v;return render()}
   let a=b.dataset.a,v;note='';
   if(U[a]){U[a]();return render()}
@@ -377,6 +436,9 @@ $('invite').onclick=async()=>{const url=location.origin+location.pathname+'#'+CO
 $('help').onclick=()=>{const q=G&&G.P[Math.max(0,isNet()?ME:G.P.length>1?actor():0)];
   $('stats').textContent=q&&q.n?`${G.P.length>1&&!isNet()?q.name+', m':'M'}ains jouées : ${q.n}. Gagnées : ${q.w} (${Math.round(q.w/q.n*100)} %). Record : ${fmt(q.best)} jetons.`:'Jetons fictifs, aucune valeur réelle.';
   $('reset').hidden=!G||MODE==='guest';$('dlg').showModal()};
+$('son').onclick=()=>{levels();$('sdlg').showModal()};$('sclose').onclick=()=>$('sdlg').close();
+const setS=o=>{Object.assign(SND,o);st.set('snd',SND);wake();levels()};
+$('sfx').onclick=()=>{setS({fx:!SND.fx});beep('card')};$('mus').onclick=()=>setS({mu:!SND.mu});$('vol').oninput=e=>setS({vol:+e.target.value});levels();
 $('close').onclick=()=>$('dlg').close();
 $('reset').onclick=()=>{const o=G;G=table(o.P.filter(q=>!q.gone).map(q=>({...seat(q.name,q.pid),off:q.off})));G.r=o.r+1;dkey='';$('dlg').close();sync()};
 addEventListener('hashchange',()=>{const c=cleanCode(location.hash);if(WEB&&c.length===5&&c!==CODE){leave();CODE=c;form='online';render()}});
