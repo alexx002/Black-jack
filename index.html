@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Table de blackjack</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#2b0d10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Blackjack">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#3a1a0d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Blackjack">
 <meta name="claude:search" content="Jeu de blackjack (21) en français, contre le croupier avec des jetons fictifs : seul, à plusieurs sur le même appareil, ou en ligne de 2 à 5 joueurs avec un code de table. On mise, tire, reste, double, partage les paires et prend l'assurance ; un bouton Conseil indique le meilleur coup. Bruits de cartes et musique jazz, réglables. Table de casino en feutre rouge, cartes illustrées et jetons colorés.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:dark;--felt:#8e1230;--deep:#5a0a1f;--lite:#b01a3e;--dk:#3d0617;--seat:#3d061799;--rail:#2b0d10;--ivory:#fff8ec;--ink:#1d1216;--red:#c8102e;--brass:#f0c875;--w:clamp(66px,min(19vw,13vh),104px)}
+:root{color-scheme:dark;--felt:#8e1230;--deep:#5a0a1f;--lite:#b01a3e;--dk:#3d0617;--seat:#3d061799;--rail:#3a1a0d;--ivory:#fff8ec;--ink:#1d1216;--red:#c8102e;--brass:#f0c875;--w:clamp(66px,min(19vw,13vh),104px)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--rail);color:var(--ivory);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
 button{font:800 16px/1.1 Figtree,system-ui,sans-serif;min-height:48px;border:0;border-radius:12px;padding:0 14px;cursor:pointer;color:var(--ink);background:var(--ivory);touch-action:manipulation}
 button:disabled{opacity:.35;cursor:default}
@@ -19,16 +19,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style></head><body>
 <style>
 header{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--rail)}
-h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 24px/1.05 "Abril Fatface",Georgia,serif;margin:0;flex:1}
+h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 0;font:400 24px/1.05 "Abril Fatface",Georgia,serif;margin:0;flex:1}
 header p{margin:0;text-align:right;line-height:1.15;font-size:13px}
 header b{display:block;font-size:20px;color:var(--brass);font-variant-numeric:tabular-nums}
-header button{display:grid;place-items:center;flex:none;width:44px;min-height:44px;padding:0;background:#4b1a1f;color:var(--ivory)}
+header button{display:grid;place-items:center;flex:none;width:44px;min-height:44px;padding:0;background:#64311a;color:var(--ivory)}
 </style>
 <header><button id="home" aria-label="Retour au menu" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ttl">Blackjack</h1><p id="money" hidden><span id="who">Jetons</span><b id="bank"></b></p><button id="son" aria-label="Réglages et son"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button><button id="help" aria-label="Règles et statistiques">?</button></header>
 <div id="bar" hidden><span id="code"></span><button id="fair"></button><button id="rxb" aria-label="Envoyer une réaction"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 4.500 8 0M9 9.500v.1M15 9.500v.1"/></svg></button><button id="invite">Inviter</button></div>
 <div id="rxp" hidden></div><div id="toast" role="status" hidden></div>
 <style>
-main{position:relative;overflow:clip;flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;gap:6px;padding:12px 12px 16px;background:radial-gradient(ellipse 90% 75% at 50% 35%,var(--lite),var(--felt) 55%,var(--deep));border-radius:0 0 50% 50%/0 0 44px 44px;box-shadow:0 5px 0 #c08d3a,0 14px 0 #4b1a1f}
+main{position:relative;overflow:clip;flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;gap:6px;padding:12px 12px 16px;background:radial-gradient(ellipse 90% 75% at 50% 35%,var(--lite),var(--felt) 55%,var(--deep));border-radius:0 0 50% 50%/0 0 44px 44px;box-shadow:0 5px 0 #c08d3a,0 14px 0 #64311a}
 .arc{width:min(100%,460px);display:block}
 .arc text{font:400 19px "Abril Fatface",Georgia,serif;fill:var(--brass)}.arc .s{font:600 13px Figtree,sans-serif;fill:#ffd9d0}
 #hands{display:flex;justify-content:center;gap:10px;width:100%;max-width:760px}
@@ -38,7 +38,7 @@ main{position:relative;overflow:clip;flex:1 0 auto;display:flex;flex-direction:c
 .pile{position:absolute;top:14px;width:62px;text-align:center;font-size:13px;line-height:1.15;color:#ffd9d0}
 #shoe{right:max(10px,calc(50% - 330px))}#tray{left:max(10px,calc(50% - 330px))}.menu .pile{display:none}
 .pile b{display:block;font-size:16px;color:var(--ivory);font-variant-numeric:tabular-nums;margin-top:5px}
-.box{position:relative;width:46px;height:clamp(78px,13vh,112px);margin:auto;border-radius:6px;background:#2b0d10;border:3px solid #4b1a1f;box-shadow:0 4px 0 #0007;display:flex;flex-direction:column;justify-content:flex-end}
+.box{position:relative;width:46px;height:clamp(78px,13vh,112px);margin:auto;border-radius:6px;background:#2a1008;border:3px solid #64311a;box-shadow:0 4px 0 #0007;display:flex;flex-direction:column;justify-content:flex-end}
 #shoe .box{border-color:#c08d3a;border-bottom:0;border-radius:6px 6px 0 0}
 #stk,#out{position:relative;flex:none;background:repeating-linear-gradient(#fff8ec 0 2px,#cdb9a4 2px 3px);transition:height .45s ease-out}
 #out{background:repeating-linear-gradient(#fff8ec 0 2px,#b9a590 2px 3px);border-radius:2px}
@@ -66,7 +66,7 @@ main{position:relative;overflow:clip;flex:1 0 auto;display:flex;flex-direction:c
 .spot{width:132px;height:132px;border:3px dashed var(--brass);border-radius:50%;display:grid;place-content:center;text-align:center;font-weight:600}
 .spot b{font:400 34px/1.1 "Abril Fatface",Georgia,serif}
 #bar{display:flex;align-items:center;gap:10px;padding:0 16px 8px;font-weight:800;color:var(--brass);font-size:15px}
-#bar #fair{background:#4b1a1f;color:var(--ivory);font-size:14px;padding:0 11px}#bar #fair.good{background:var(--ivory);color:var(--ink)}#bar #fair.alarm{background:#fff;color:#c8102e;outline:3px solid #c8102e}
+#bar #fair{background:#64311a;color:var(--ivory);font-size:14px;padding:0 11px}#bar #fair.good{background:var(--ivory);color:var(--ink)}#bar #fair.alarm{background:#fff;color:#c8102e;outline:3px solid #c8102e}
 #bar span{flex:1;overflow-wrap:anywhere}#bar button{min-height:44px;background:var(--brass)}
 .many .arc,.menu .arc{display:none}
 .many{--w:clamp(58px,min(17vw,11.500vh),96px)}
@@ -86,6 +86,39 @@ main{position:relative;overflow:clip;flex:1 0 auto;display:flex;flex-direction:c
 <main>
 <div id="tray" class="pile" role="img" aria-label="Cartes jouées"><div class="box"><div id="out"></div></div><b id="ng"></b><span>Jouées</span></div>
 <div id="shoe" class="pile" role="img"><div class="box"><div id="stk"><i id="cut"></i></div><em></em></div><u id="cutout" hidden></u><b id="nl"></b><span id="sl">Sabot</span></div>
+<svg id="scene" viewBox="0 0 400 380" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Un croupier souriant t’accueille à sa table, sous une lampe">
+<defs><radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="200" cy="70" r="420"><stop offset="0" stop-color="#ffd58a"/><stop offset=".3" stop-color="#e0903f"/><stop offset=".65" stop-color="#99481f"/><stop offset="1" stop-color="#54230f"/></radialGradient><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8" stop-opacity=".75"/><stop offset="1" stop-color="#ffdf94" stop-opacity="0"/></linearGradient><radialGradient id="ft" cx=".5" cy=".1" r=".9"><stop offset="0" style="stop-color:var(--lite)"/><stop offset="1" style="stop-color:var(--felt)"/></radialGradient><radialGradient id="cg"><stop offset="0" stop-color="#ffe9a6" stop-opacity=".8"/><stop offset="1" stop-color="#ffc35c" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#glow)" d="M-900-300h2200v900h-2200z"/>
+<path d="M-840-300v700M-770-300v700M-700-300v700M-630-300v700M-560-300v700M-490-300v700M-420-300v700M-350-300v700M-280-300v700M-210-300v700M-140-300v700M-70-300v700M540-300v700M610-300v700M680-300v700M750-300v700M820-300v700M890-300v700M960-300v700M1030-300v700M1100-300v700M1170-300v700M1240-300v700M0-200v500M70-200v500M330-200v500M400-200v500M470-200v500" stroke="#4a1d0c" stroke-opacity=".28" stroke-width="3"/>
+<g><path fill="#5b2812" d="M-900 128h1016v9H-900zM284 128h1016v9H284z"/><path fill="#3f190a" d="M-900 137h1016v5H-900zM284 137h1016v5H284z"/>
+<path fill="#2f6b4a" d="M14 128V88q0-6 5-9V62h9v17q5 3 5 9v40z"/><path fill="#f7e3b5" d="M14 98h19v17H14z"/>
+<path fill="#a3321f" d="M42 128v-34q0-8 7-11V70h7v13q7 3 7 11v34z"/><path fill="#f7e3b5" d="M42 101h21v13H42z"/>
+<path fill="#d99a3a" d="M72 128v-26h22v26z"/><path fill="#f3c877" d="M77 84h12v18H77z"/>
+<path fill="#c9752e" d="M306 128V96h20v32z"/><path fill="#f3c877" d="M311 80h10v16h-10z"/>
+<path fill="#234a6e" d="M336 128V90q0-6 5-9V64h9v17q5 3 5 9v38z"/><path fill="#f7e3b5" d="M336 99h19v15h-19z"/>
+<path fill="#7d2a3c" d="M364 128V98q0-8 7-11V72h7v15q7 3 7 11v30z"/></g>
+<path fill="url(#beam)" d="M152 54 40 300H360L248 54z"/>
+<path d="M200-400V16" stroke="#3f190a" stroke-width="4"/><path fill="#1f5f45" d="M148 54Q156 16 200 14t52 40z"/><path fill="#2f8061" d="M148 54Q156 16 200 14q-24 8-28 40z"/><path fill="#e9b85c" d="M145 52h110v6H145z"/><ellipse cx="200" cy="59" rx="20" ry="8" fill="#fff6d2"/>
+<g><path fill="#fff6e6" d="M112 300q2-82 46-100l42-10 42 10q44 18 46 100z"/><path fill="#ead6bd" d="M262 208q25 24 26 92h-34z"/>
+<path fill="#33406b" d="M146 300q-4-62 14-101l40 46 40-46q18 39 14 101z"/><path fill="#26315a" d="M200 245l40-46q18 39 14 101h-54z"/>
+<path fill="#fffaf0" d="M176 193l24 52 24-52z"/><path fill="#c8102e" d="M200 205l-22-11v24zM200 205l22-11v24z"/><circle cx="200" cy="206" r="5.500" fill="#96102a"/><circle cx="200" cy="262" r="3" fill="#f0c875"/><circle cx="200" cy="280" r="3" fill="#f0c875"/>
+<path fill="#e3a982" d="M184 176h32v19q-16 13-32 0z"/>
+<path fill="#f5c9a0" d="M161 122q0-38 39-38t39 38v22q0 42-39 44-39-2-39-44z"/><path fill="#e9b288" d="M214 86q25 7 25 36v22q0 36-28 43 17-22 13-57-2-28-10-44z"/>
+<ellipse cx="160" cy="139" rx="7" ry="11" fill="#f5c9a0"/><ellipse cx="240" cy="139" rx="7" ry="11" fill="#e9b288"/>
+<path fill="#5a2c14" d="M158 130q-8-56 42-58 50 2 42 58-6-12-9-28-32 10-58-4-12 10-17 32z"/><path fill="#7a4020" d="M170 88q12-14 32-14-16 8-20 22z"/>
+<path d="M172 124q9-8 18-1M210 123q9-7 18 1" stroke="#5a2c14" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M174 139q7-8 14 0M212 139q7-8 14 0" stroke="#2b140a" stroke-width="3.400" stroke-linecap="round" fill="none"/>
+<circle cx="172" cy="154" r="8" fill="#f09a7c" opacity=".6"/><circle cx="228" cy="154" r="8" fill="#e5866a" opacity=".6"/>
+<path d="M200 138q-6 12 1 14" stroke="#c98a62" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path fill="#7a1a1f" d="M183 166h34q-3 14-17 14t-17-14z"/><path fill="#fffaf0" d="M185 166h30q-1 5-15 5t-15-5z"/>
+<path fill="#5a2c14" d="M200 158q-7-5-15-1-8 5-14 1 3 11 16 10 9 0 13-5 4 5 13 5 13 1 16-10-6 4-14-1-8-4-15 1z"/></g>
+<ellipse cx="200" cy="420" rx="330" ry="142" fill="#3f190a"/><ellipse cx="200" cy="416" rx="326" ry="138" fill="#e0a94e"/><ellipse cx="200" cy="420" rx="318" ry="133" fill="url(#ft)"/>
+<g><path fill="#fff6e6" d="M112 262q-20 14-10 34l24 6 12-28z"/><path fill="#f5c9a0" d="M101 294q-6 14 8 19 20 6 30-4 5-8-8-10l-10-9z"/><path fill="#ead6bd" d="M288 262q20 14 10 34l-24 6-12-28z"/><path fill="#f5c9a0" d="M299 294q6 14-8 19-20 6-30-4-5-8 8-10l10-9z"/></g>
+<g><g transform="rotate(-16 168 326)"><rect x="150" y="296" width="42" height="59" rx="5" fill="#fff8ec"/><use href="#s0" x="160" y="314" width="23" height="23" fill="#1d1216"/></g><g transform="rotate(5 210 326)"><rect x="186" y="292" width="42" height="59" rx="5" fill="#fff8ec"/><use href="#s1" x="196" y="310" width="23" height="23" fill="#c8102e"/></g></g>
+<g id="ck"></g>
+<circle cx="338" cy="262" r="58" fill="url(#cg)"/><path fill="#fff3d6" d="M328 276h20v42q-10 6-20 0z"/><path fill="#e8cfa0" d="M340 276h8v42q-4 3-8 3z"/><path fill="#c08d3a" d="M318 314q20 14 40 0v6q-20 13-40 0z"/><path class="flame" fill="#ffb02e" d="M338 244q13 16 8 26-8 9-16 0-5-10 8-26z"/><path class="flame" fill="#fff3b0" d="M338 256q6 8 4 13-4 4-8 0-2-5 4-13z"/>
+<g transform="translate(54 300)"><path fill="#1c4f86" d="M0 20v14q17 10 34 0V20z"/><path fill="#c8102e" d="M0 6v14q17 10 34 0V6z"/><path fill="#f7e3b5" d="M0-8V6q17 10 34 0V-8z"/><ellipse cx="17" cy="-8" rx="17" ry="7" fill="#fff8ec"/><ellipse cx="17" cy="-8" rx="10" ry="4" fill="#e0a94e"/><path d="M5-3v11M17 0v11M29-3v11M5 11v11M17 14v11M29 11v11M5 25v11M17 28v11M29 25v11" stroke="#fff8ec" stroke-width="4" opacity=".75"/></g>
+</svg>
 <section id="dealer" class="hand" aria-label="Croupier"></section>
 <section id="strip" aria-label="Autres joueurs"></section>
 <svg class="arc" viewBox="0 0 400 76" role="img" aria-label="Le blackjack paie 3 pour 2, le croupier tire à 16 et reste à 17"><path id="a1" d="M20 16Q200 54 380 16" fill="none"/><path id="a2" d="M20 40Q200 78 380 40" fill="none"/><path d="M8 22Q200 64 392 22M8 46Q200 88 392 46" fill="none" stroke="#f0c875" stroke-width="1.5" opacity=".55"/><text text-anchor="middle"><textPath href="#a1" startOffset="50%">Le blackjack paie 3 pour 2</textPath></text><text class="s" text-anchor="middle"><textPath id="arc2" href="#a2" startOffset="50%">Le croupier tire à 16 et reste à 17</textPath></text></svg>
@@ -96,12 +129,12 @@ main{position:relative;overflow:clip;flex:1 0 auto;display:flex;flex-direction:c
 footer{padding:26px 16px max(14px,env(safe-area-inset-bottom));width:100%;max-width:620px;margin:auto;margin-block:0}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .row+.row{margin-top:9px}
-.main{background:var(--brass)}.dim{background:#4b1a1f;color:var(--ivory)}
+.main{background:var(--brass)}.dim{background:#64311a;color:var(--ivory)}
 .tip{box-shadow:0 0 0 4px #fff}
 .wide{grid-column:1/-1}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .btn{font-weight:800;min-height:48px;display:grid;place-items:center;border-radius:12px;background:var(--ivory);color:var(--ink);text-decoration:none;text-align:center;padding:4px 14px}
-.setup #dealer,.setup .pile{display:none}#rxp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0 16px 10px}#rxp button{min-height:44px;padding:0 4px;font-size:14px;background:#4b1a1f;color:var(--ivory)}
-#bar{gap:7px!important}#bar #rxb{width:44px;padding:0;display:grid;place-items:center;flex:none;background:#4b1a1f;color:var(--ivory)}
+.setup #dealer,.setup .pile{display:none}#rxp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0 16px 10px}#rxp button{min-height:44px;padding:0 4px;font-size:14px;background:#64311a;color:var(--ivory)}
+#bar{gap:7px!important}#bar #rxb{width:44px;padding:0;display:grid;place-items:center;flex:none;background:#64311a;color:var(--ivory)}
 .bub{position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:5;background:#fff;color:#1d1216;font-weight:800;font-size:14px;line-height:1.1;white-space:nowrap;padding:7px 11px;border-radius:99px;box-shadow:0 3px 0 #0005;animation:pop .25s ease-out}
 @keyframes pop{from{transform:translateX(-50%) scale(.3)}}.seat,#hands{position:relative}
 #toast{position:fixed;z-index:9;top:8px;left:10px;right:10px;max-width:560px;margin:auto;background:#fff;color:#1d1216;font-weight:600;padding:12px 16px;border-radius:14px;box-shadow:0 4px 0 #0006;border:3px solid #c8102e}#toast.good{border-color:#f0c875}
@@ -112,6 +145,13 @@ footer{padding:26px 16px max(14px,env(safe-area-inset-bottom));width:100%;max-wi
 select{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;width:100%;border:2px solid #c08d3a;border-radius:10px;padding:0 10px;background:#fff8ec;color:#1d1216}
 .lab{font-weight:600;margin:12px 0 6px}.sw{margin-bottom:12px}.sw button{color:#fff}.sw [data-f=rouge]{background:#8e1230}.sw [data-f=vert]{background:#0f5c3a}.sw [data-f=bleu]{background:#173f7a}.sw [aria-pressed=true]{outline:4px solid #f0c875}
 #lhelp{margin:-2px 0 4px}#tf,#newt{display:none}
+#scene{display:none}.home #scene{display:block;position:absolute;inset:0;width:100%;height:100%}#scene{overflow:visible}.home main{min-height:clamp(150px,36vh,400px);background:#54230f}.home .pile,.home #msg{display:none}
+body{background:repeating-linear-gradient(91deg,#3a1a0d 0 9px,#40200f 9px 13px,#371809 13px 24px)}header{background:none!important}
+.flame{transform-origin:338px 272px;animation:fl 1.9s ease-in-out infinite alternate}@keyframes fl{0%{transform:scale(1,1)}40%{transform:scale(.93,1.07) rotate(-2deg)}70%{transform:scale(1.04,.95) rotate(2deg)}to{transform:scale(.97,1.04)}}
+.hi{font:400 32px/1.15 "Abril Fatface",Georgia,serif;margin:0 0 4px;text-align:center;color:#ffe3ad}.hi.nt{font-size:21px;line-height:1.3}.sub{margin:0 0 14px;text-align:center;font-size:17px;color:#fbe6cf}.fields,.opt{margin-top:12px}
+.seat1{width:100%;min-height:68px;border-radius:18px;background:linear-gradient(#ffd98c,#eebc5a);box-shadow:0 4px 0 #a86f22}.seat1 b{display:block;font-size:20px}.seat1 small{display:block;font-size:14px;font-weight:600;margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:12px 4px;border-radius:18px;background:#fff1d8;color:#4a1f0e;box-shadow:0 4px 0 #b98a5a;text-decoration:none;text-align:center;line-height:1.2}
+.tile svg{width:32px;height:32px;color:#b3261e;margin-bottom:3px}.tile b{font-size:16px;font-weight:800}.tile small{font-size:13px;font-weight:600;color:#70422a}.tile:active,.seat1:active{transform:translateY(3px);box-shadow:0 1px 0 #a86f22}
 .steps{margin:0 0 14px;padding-left:22px}.steps li{margin:8px 0}.steps b{display:block;color:var(--brass);overflow-wrap:anywhere}.st0{margin-bottom:12px;font-size:14px;font-weight:600}.st0 .pre{margin-top:5px}#b-topt{width:100%;margin-top:7px;min-height:44px}dialog:not([open]){display:none}
 .pre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.pre button{min-height:44px;padding:0 4px;font-size:15px}
 .fields{display:grid;gap:9px;margin-bottom:12px}.fields label{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:10px;font-weight:600}
@@ -509,19 +549,24 @@ function tray(ph){const N=52*G.rules.dk,C=CUTN(),left=N-G.pos,gone=ph==='bet'?G.
 const sel=(k,l,v,a)=>`<label for="o-${k}">${l}<select id="o-${k}">${a.map(([x,t])=>`<option value="${x}"${x===v?' selected':''}>${t}</option>`).join('')}</select></label>`;
 const optF=o=>`<div class="fields">${sel('rounds','Partie',o.rounds,[[0,'Libre'],[10,'Tournoi en 10'],[20,'Tournoi en 20']])}${sel('bots','Joueurs virtuels',o.bots,[[0,'Aucun'],[1,'1'],[2,'2'],[3,'3'],[4,'4']])}${sel('dk','Sabot',o.dk,[2,4,6,8].map(n=>[n,n+' jeux']))}${sel('h17','Croupier à 17 avec un as',o.h17,[[0,'Il reste'],[1,'Il tire']])}${sel('sur','Abandon',o.sur,[[0,'Non'],[1,'Oui']])}</div>`;
 const readO=()=>{if(!$('o-rounds'))return opts(st.get('opts'));const o={};for(const k in DEF)o[k]=$('o-'+k).value;const v=opts(o);st.set('opts',v);st.set('optopen',document.querySelector('.opt')?.open?1:null);return v};
+const nm0=()=>st.get('name')||'';
+const IC={local:'<path d="M7 3h10v18H7zM10 18h4"/><path d="M3 8v8M21 8v8"/>',online:'<path d="M3 7h7v13H3zM14 7h7v13h-7z"/><path d="M8 4q4-3 8 0"/>',tv:'<path d="M3 5h18v12H3zM8 21h8M12 17v4"/>'};
+const tile=(a,t,u,h)=>`<${h?`a href="${h}"`:`button id="b-${a}" data-a="${a}"`} class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[a]}</svg><b>${t}</b><small>${u}</small></${h?'a':'button'}>`;
 function menu(){
   $('money').hidden=true;$('home').hidden=!form;$('bar').hidden=$('rxp').hidden=true;$('late').textContent='';$('strip').innerHTML='';$('dealer').innerHTML='';
-  document.body.className='menu';$('hands').className='';
-  if(form==='tv'){$('hands').innerHTML='';$('msg').textContent='Jouer avec une télé';$('ctl').innerHTML=`<ol class="steps"><li>Sur la télé, ouvre le navigateur à cette adresse :<b>alexx002.github.io/Black-jack/tv</b></li><li>Un QR code s’affiche. Chaque joueur le scanne avec son téléphone.</li><li>La télé montre la table et fait le croupier. Vous jouez sur vos téléphones.</li></ol>${row(`<a class="btn wide" href="${WEB?'tv/':SITE+'tv/'}">Ouvrir l’écran télé sur cet appareil</a>`)}`;return}
+  document.body.className='menu home';$('hands').className='';
+  if(form==='tv'){$('hands').innerHTML='';$('msg').textContent='Jouer avec une télé';$('ctl').innerHTML=`<h2 class="hi">Jouer avec une télé</h2><ol class="steps"><li>Sur la télé, ouvre le navigateur à cette adresse :<b>alexx002.github.io/Black-jack/tv</b></li><li>Un QR code s’affiche. Chaque joueur le scanne avec son téléphone.</li><li>La télé montre la table et fait le croupier. Vous jouez sur vos téléphones.</li></ol>${row(`<a class="btn wide" href="${WEB?'tv/':SITE+'tv/'}">Ouvrir l’écran télé sur cet appareil</a>`)}`;return}
   const optB=`<details class="opt"${st.get('optopen')?' open':''}><summary>Options de la table</summary>${optF(opts(st.get('opts')))}</details>`,go1=(k,l)=>{const g=st.get(k);return okG(g)?btn('resume',`${l}${k==='solo'?` (${fmt(g.P[0].bank)} jetons)`:''}`,'main wide'):''},money=`${field('sk','Jetons de départ',fmt(stack(st.get('start')||1000)),'inputmode="numeric" maxlength="9"')}<div class="pre">${[500,1000,5000,10000].map(v=>`<button class="dim" id="k-${v}" data-k="${v}">${fmt(v)}</button>`).join('')}</div>`;
-  $('hands').innerHTML=form?'':`<div class="fan">${[0,24,37,13].map((c,i)=>card(c,'m'+i,i,1)).join('')}</div>`;
-  $('msg').textContent=note||(form==='solo'?'Jouer seul':form==='local'?'Qui joue ?':form==='online'?(CODE?`Rejoindre la table ${CODE}`:'Table en ligne'):'Choisis ta table');
+  $('hands').innerHTML='';
+  const hr=new Date().getHours(),who=nick(nm0(),''),hi=(hr>=5&&hr<18?'Bonjour':'Bonsoir')+(who?' '+who:'')+' !';
+  const ttl=note||(form==='solo'?'Jouer seul':form==='local'?'Qui joue ?':form==='online'?(CODE?`Rejoindre la table ${CODE}`:'Table en ligne'):hi);
+  $('msg').textContent='';const head=`<h2 class="hi${note?' nt':''}" role="status">${esc(ttl)}</h2>`;
   const nm=st.get('name')||'';let o;
   if(form==='solo'){const b=go1('solo','Reprendre');o=`${b?row(b)+'<p class="idle">ou recommencer :</p>':''}<div class="fields">${money}</div>${optB}${row(btn('newsolo','Nouvelle partie',b?'wide':'main wide'))}`}
   else if(form==='local')o=`<div class="fields">${names.map((n,i)=>field('n'+i,`Joueur ${i+1}`,n,'maxlength="12"')).join('')}${money}</div>${optB}${row(btn('less','Retirer','dim',names.length<3),btn('more','Ajouter','dim',names.length>=MAX),btn('golocal','Nouvelle partie','main wide'),go1('local','Reprendre la dernière partie').replace('main ',''))}`;
   else if(form==='online')o=`<div class="fields">${field('nm','Ton prénom',nm,'maxlength="12"')}${field('cd','Code de la table',CODE,'maxlength="5" autocapitalize="characters" spellcheck="false" placeholder="5 lettres, si tu rejoins"')}${CODE?'':money}</div>${CODE?'':optB}${row(btn('join','Rejoindre',CODE?'main':''),btn('create','Créer une table',CODE?'':'main'))}`;
-  else o=row(btn('solo','Jouer seul','main wide'),btn('local','À plusieurs sur cet appareil','wide'),WEB?btn('online','En ligne, chacun son téléphone','wide'):`<a class="btn wide" href="${SITE}">En ligne, chacun son téléphone</a>`,btn('tv','Avec une télé','dim wide'));
-  $('ctl').innerHTML=o}
+  else{const g=st.get('solo');o=`<p class="sub">${okG(g)?'Le croupier t’a gardé ta place.':'Installe-toi, le croupier t’attend.'}</p><button id="b-solo" data-a="solo" class="main seat1"><b>Jouer seul</b><small>${okG(g)?`Ta partie t’attend, avec ${fmt(g.P[0].bank)} jetons`:'Face au croupier, à ton rythme'}</small></button><div class="tiles">${tile('local','Ensemble','sur cet appareil')}${tile('online','En ligne','chacun son téléphone',WEB?'':SITE)}${tile('tv','Sur la télé','entre amis')}</div>`}
+  $('ctl').innerHTML=head+o}
 
 let podK='',podOn=false;
 function podium1(){if(!G.over){podK='';podOn=false;return false}const k=MODE+CODE+G.r;if(podK!==k){podK=k;podOn=false;setTimeout(()=>{if(G?.over){podOn=true;beep('bj');render()}},4500)}return podOn}
