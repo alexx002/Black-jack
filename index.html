@@ -579,7 +579,7 @@ function render(){
   else if(betting()&&mine)o=ph==='end'&&f.hands.length&&!edit&&q.bank>=10?row(btn('same',`Rejouer ${fmt(q.bet)}`,'main wide',q.bet>q.bank),btn('edit','Changer la mise','dim'),btn('pass','Passer','dim')):bets();
   else if(ph==='ins'&&mine)o=row(btn('insure',`Oui, pour ${fmt(q.bet/2)}`),btn('noins','Non merci','main'));
   else if(ph==='play'&&mine||(ph==='dealer'||ph==='play')&&solo&&f.hands.length){const w=!mine,n=!h;o=row(btn('hit','Tirer','main',w),btn('stand','Rester','',w),btn('dbl','Doubler','',w||n||!canD(q,h)),btn('split','Partager','',w||n||!canS(q,h)),btn('tip','Conseil',G.rules.sur?'dim':'dim wide',w),G.rules.sur?btn('sur','Abandonner','dim',w||n||!canX(q,h)):'')}
-  if(TV)o='';
+  else if(TV)o='';
   else if(MODE==='host'&&wait.length&&ph!=='dealer')o=(betting()&&f.ready?`<p class="idle">On attend ${esc(list(wait))}</p>`:'')+row(btn('force','Ne plus attendre','dim wide'));
   else if(isNet()&&ph==='end'&&f.ready)o=`<p class="idle">On attend ${esc(list(wait))||'les autres'}</p>`;
   if(G.tv&&MODE==='guest'&&ME===lead()&&G.r===0&&mine&&ph==='bet')o=`<div class="st0"><span>Jetons de départ pour tous</span><div class="pre">${[500,1000,5000,10000].map(v=>`<button class="${v===G.start?'':'dim'}" id="z-${v}" data-z="${v}">${fmt(v)}</button>`).join('')}</div><button class="dim wide" id="b-topt" data-a="topt">Options de la table</button></div>`+o;
