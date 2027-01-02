@@ -1,5 +1,5 @@
 /* Réseau d'abord, copie locale si pas de connexion : les mises à jour arrivent toujours. */
-const C='bj-1',BASE=['./','peerjs.min.js','manifest.webmanifest','icon-192.png'];
+const C='bj-2',BASE=['./','peerjs.min.js','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bj-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
